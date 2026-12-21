@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { news } from '../data/news';
+---
+<Base title="News" description="News from Ajay Sharma: talks, posters, projects and milestones.">
+  <div class="read">
+    <h1 class="rise">News</h1>
+    <p class="muted rise-2">Talks, posters, projects and milestones, newest first.</p>
+    <ul class="rows" style="margin-top:1.6rem">
+      {news.map((n) => (
+        <li><span class="when">{n.date}</span><span>{n.href ? <a href={n.href}>{n.text}</a> : n.text}</span></li>
+      ))}
+    </ul>
+  </div>
+</Base>

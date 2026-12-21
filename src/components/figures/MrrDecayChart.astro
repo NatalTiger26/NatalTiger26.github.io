@@ -1,0 +1,108 @@
+---
+// Dense-retrieval MRR as the index grows. Source: results/confai_analysis/
+// B_index_size_sweep.json in ArXiv_Paper_Suggester-RAG. 80 answerable questions
+// from the LLM-generated gold set. Mean of 3 random draws of distractor papers.
+const pts = [
+  { n: 10, mrr: 0.786, lo: 0.786, hi: 0.786, note: 'Gold papers only, so the 3 draws are identical' },
+  { n: 100, mrr: 0.753, lo: 0.742, hi: 0.758, note: 'Range across the 3 draws: 0.742 to 0.758' },
+  { n: 1000, mrr: 0.638, lo: 0.600, hi: 0.678, note: 'Range across the 3 draws: 0.600 to 0.678' },
+  { n: 5663, mrr: 0.457, lo: 0.457, hi: 0.457, note: 'Full index, so the 3 draws are identical' },
+];
+const W = 600, H = 300, L = 62, R = 24, T = 20, B = 56;
+const lx = (n: number) => L + ((Math.log10(n) - 1) / (Math.log10(5663) - 1)) * (W - L - R);
+const ly = (v: number) => T + (1 - (v - 0.3) / (0.9 - 0.3)) * (H - T - B);
+const line = pts.map((p, i) => `${i ? 'L' : 'M'}${lx(p.n).toFixed(1)} ${ly(p.mrr).toFixed(1)}`).join(' ');
+const yt = [0.3, 0.5, 0.7, 0.9];
+---
+<figure class="mrr">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart. Dense retrieval MRR falls from 0.786 with 10 papers to 0.457 with 5,663 papers, a 41.9 percent drop.">
+    {yt.map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={ly(v)} y2={ly(v)} stroke="var(--line)" />
+        <text x={L - 10} y={ly(v) + 5} text-anchor="end" font-size="14" fill="var(--mut)">{v.toFixed(1)}</text>
+      </g>
+    ))}
+    {pts.map((p) => (
+      <text x={lx(p.n)} y={H - B + 24} text-anchor="middle" font-size="14" fill="var(--mut)">{p.n.toLocaleString('en-US')}</text>
+    ))}
+    <text x={(L + W - R) / 2} y={H - 8} text-anchor="middle" font-size="14" fill="var(--mut)">Papers in the index (log scale)</text>
+    <text x="16" y={(T + H - B) / 2} text-anchor="middle" font-size="14" fill="var(--mut)" transform={`rotate(-90 16 ${(T + H - B) / 2})`}>MRR</text>
+    {pts.map((p) => p.hi > p.lo && (
+      <line x1={lx(p.n)} x2={lx(p.n)} y1={ly(p.lo)} y2={ly(p.hi)} stroke="var(--acc)" stroke-width="6" stroke-linecap="round" opacity="0.25" />
+    ))}
+    <path d={line} fill="none" stroke="var(--acc)" stroke-width="2.2" />
+    {pts.map((p, i) => (
+      <g class="pt" tabindex="0" role="button" data-i={i} aria-label={`${p.n.toLocaleString('en-US')} papers: MRR ${p.mrr.toFixed(3)}`}>
+        <circle cx={lx(p.n)} cy={ly(p.mrr)} r="14" fill="transparent" />
+        <circle class="dot" cx={lx(p.n)} cy={ly(p.mrr)} r="5.5" fill="var(--bg)" stroke="var(--acc)" stroke-width="2" />
+      </g>
+    ))}
+  </svg>
+  <p class="readout" aria-live="polite" aria-atomic="true">Hover or tab to a point. From 10 to 5,663 papers, MRR falls 41.9%.</p>
+  <figcaption>Dense retrieval only. 80 answerable questions from the LLM-generated gold set. Mean of 3 random draws of distractor papers, shaded where the draws differ.</figcaption>
+  <script type="application/json" class="mrr-data" set:html={JSON.stringify(pts)} />
+</figure>
+
+<style>
+  .mrr {
+    margin: 1.8rem 0;
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1rem 0.8rem;
+  }
+  .mrr svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .pt {
+    cursor: pointer;
+    outline: none;
+  }
+  .pt .dot {
+    transition: r 0.15s, fill 0.15s;
+  }
+  .pt:hover .dot,
+  .pt:focus-visible .dot,
+  .pt.on .dot {
+    fill: var(--acc);
+    r: 7;
+  }
+  .readout {
+    font-size: 0.92rem;
+    margin: 0.4rem 0 0.3rem;
+    min-height: 2.8em;
+  }
+  figcaption {
+    font-size: 0.84rem;
+    color: var(--mut);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.mrr').forEach((fig) => {
+    const data = JSON.parse(fig.querySelector('.mrr-data')?.textContent || '[]');
+    const out = fig.querySelector('.readout') as HTMLElement;
+    const first = data[0].mrr;
+    const show = (i: number) => {
+      const p = data[i];
+      const drop = ((first - p.mrr) / first) * 100;
+      const dropText = i === 0 ? 'Starting point.' : `${drop.toFixed(1)}% below the 10-paper index.`;
+      out.textContent = `${p.n.toLocaleString('en-US')} papers: MRR ${p.mrr.toFixed(3)}. ${dropText} ${p.note}.`;
+      fig.querySelectorAll('.pt').forEach((g) => g.classList.toggle('on', g.getAttribute('data-i') === String(i)));
+    };
+    fig.querySelectorAll<SVGGElement>('.pt').forEach((g) => {
+      const i = Number(g.dataset.i);
+      g.addEventListener('mouseenter', () => show(i));
+      g.addEventListener('focus', () => show(i));
+      g.addEventListener('click', () => show(i));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          show(i);
+        }
+      });
+    });
+  });
+</script>

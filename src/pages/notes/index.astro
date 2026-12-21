@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes', (n) => !n.data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Notes" description="Notes by Ajay Sharma on machine learning, interpretability and the projects behind them.">
+  <div class="read">
+    <h1 class="rise">Notes</h1>
+    <p class="muted rise-2">Write-ups of my projects and of ideas I am working through.</p>
+    <ul class="notes">
+      {notes.map((n) => (
+        <li>
+          <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+          <p class="sum">{n.data.summary}</p>
+          <p class="when">{fmt(n.data.date)}{n.data.tags.length ? ` · ${n.data.tags.join(', ')}` : ''}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .notes {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .notes li {
+    border-bottom: 1px solid var(--line);
+    padding: 1.1rem 0;
+    margin: 0;
+  }
+  .notes a {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .notes a:hover {
+    color: var(--acc);
+  }
+  .sum {
+    margin: 0.3rem 0 0.2rem;
+    color: var(--ink-2);
+  }
+  .when {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--mut);
+  }
+</style>

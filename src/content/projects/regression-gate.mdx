@@ -1,0 +1,56 @@
+---
+title: A Regression Gate for AI Agent Fleets
+short: A regression gate for AI agents
+summary: For every new version of an AI agent, the gate reruns the affected test cases several times beside the old version, with stubbed tools. Code, not a model, decides whether the new version regressed, held, improved or is not sure. The verdict goes to the author with transcripts and tool calls as evidence.
+status: Presented Dec 2026
+period: Nov to Dec 2026
+context: AI in Practice 2 capstone, Plaksha University. Supervised by Dr. Subrat Panda
+group: current
+featured: true
+order: 1
+figure: gate
+highlights:
+  - Evaluated on the finance agent from the course labs.
+  - Presented at the AI in Practice 2 Demo Day on 7 Dec 2026.
+  - Grew out of Quiet Breaks, an earlier study of silent sabotage in ML pipelines, now archived.
+repo: https://github.com/NatalTiger26/quiet-breaks
+---
+import Steps from '../../components/figures/Steps.astro';
+
+## The problem
+
+AI agents change all the time. An author edits a prompt, a tool changes, or the model underneath is upgraded. Each change can quietly break behaviour that used to work. Agent outputs are also noisy, so one run before and one run after does not tell you much.
+
+## What the gate does
+
+The gate reads agents and never writes them. For every new version it does three things.
+
+<Steps
+  label="How the regression gate works"
+  steps={[
+    { title: 'New version', text: 'An edit, a tool change or a model upgrade arrives.' },
+    { title: 'Rerun', text: 'Affected cases run several times, beside the old version, against stubbed tools.' },
+    { title: 'Decide in code', text: 'Regressed, held, improved or not sure.' },
+    { title: 'Report', text: 'The verdict goes to the author with transcripts and tool calls.' },
+  ]}
+/>
+
+"Not sure" is a real outcome. When the runs do not separate the two versions, the gate says so instead of guessing.
+
+## Lessons carried over from Quiet Breaks
+
+The project started as Quiet Breaks, a study of silent sabotage in ML pipelines. Review of that study gave three design rules for the gate.
+
+- **Labels by construction.** If the label is "did behaviour change", any detector that compares behaviour looks perfect. The gate measures its labels on a separate oracle run.
+- **The description leak.** A detector that reads the change's description can read the answer. The gate's diff reader and judge never see change notes.
+- **Same data.** If the evaluation and the label read the same test rows, the gate ends up scoring its own label. The oracle uses separate seeds.
+
+## My part
+
+- The gate's core: the agent runner, versions and test cases, the checks and the verdict rule, evaluation, and the oracle labeller.
+- The pre-registration and the architecture and decision documents.
+- The simulation of the verdict rule, and the runs on the Plaksha HPC cluster.
+
+## Status
+
+Presented at Demo Day in December 2026. Code and documents are in the repository.

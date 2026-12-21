@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="CV" description="CV of Ajay Sharma: education, research projects, talks, schools and skills.">
+  <div class="cv read">
+    <div class="head">
+      <div>
+        <h1 class="rise">Curriculum vitae</h1>
+        <p class="muted small">{site.links.emailAcademic} · <a href={site.links.github}>GitHub</a> · <a href={site.links.linkedin}>LinkedIn</a></p>
+      </div>
+      {site.cvPdf ? <a class="pdf" href={site.cvPdf}>Download PDF</a> : <span class="pdf off">PDF coming soon</span>}
+    </div>
+
+    <h2>Education</h2>
+    <dl>
+      <dt>2026 to 2027</dt>
+      <dd><strong>MS in Artificial Intelligence</strong>, Plaksha University, Mohali. In progress.</dd>
+      <dt>2023 to 2024</dt>
+      <dd><strong>Master's thesis project</strong>, Raman Research Institute, Bangalore. "Studying Many-Body Quantum Chaos using Exact Diagonalization". Supervisor: Prof. Dibyendu Roy.</dd>
+      <dt>2019 to 2024</dt>
+      <dd><strong>BS-MS dual degree, Physics</strong>, minor in Data Science, IISER Mohali. Graduated June 2024.</dd>
+    </dl>
+
+    <h2>Research and projects</h2>
+    <dl>
+      {projects.map((p) => (
+        <>
+          <dt>{p.data.period}</dt>
+          <dd>
+            <strong>{p.data.page ? <a href={`/research/${p.id}/`}>{p.data.title}</a> : p.data.title}</strong>
+            {p.data.context && <span class="muted"> · {p.data.context}</span>}
+            <br /><span class="small">{p.data.status}</span>
+          </dd>
+        </>
+      ))}
+    </dl>
+    <p class="small muted">July 2024 to mid-2026: independent study and research projects, including the NeurIPS Ariel challenge, LLM-generated text detection and neural quantum states.</p>
+
+    <h2>Talks and posters</h2>
+    <dl>
+      <dt>Dec 2026</dt>
+      <dd>"A Regression Gate for AI Agent Fleets". AI in Practice 2 Demo Day, Plaksha University.</dd>
+      <dt>Nov 2026</dt>
+      <dd>"Deconstructing the Switchboard", team talk on Mixture-of-Experts. Topics in Modern AI, Plaksha University.</dd>
+      <dt>Oct 2026</dt>
+      <dd>Poster, "Literature Discovery with Multi-Signal Ranking and Citation-Grounded RAG". ConfAI 2026, Plaksha University. Certificate of Appreciation.</dd>
+    </dl>
+
+    <h2>Schools and workshops</h2>
+    <dl>
+      <dt>2025</dt>
+      <dd>Nordita Winter School: Physics of Machine Learning and Machine Learning for Physics.</dd>
+      <dt>2022</dt>
+      <dd>Qiskit Summer School: quantum chemistry measurements and quantum simulation with Qiskit.</dd>
+      <dt>2021</dt>
+      <dd>MPI Workshop: high-performance computing with MPI.</dd>
+    </dl>
+
+    <h2>Awards</h2>
+    <dl>
+      <dt>2021</dt>
+      <dd>STEMS 2021 (Mathematics), final round. Chennai Mathematical Institute.</dd>
+    </dl>
+
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>Python, C++, Julia, SQL</dd>
+      <dt>ML</dt>
+      <dd>PyTorch, JAX, Hugging Face Transformers, vLLM, scikit-learn, NumPy, SciPy, pandas, NetKet</dd>
+      <dt>Tools</dt>
+      <dd>Git and GitHub, Slurm and HPC clusters, uv, Streamlit, LaTeX</dd>
+      <dt>Methods</dt>
+      <dd>Linear algebra, optimization, probability and statistics, random matrix theory, statistical mechanics, exact diagonalization, Monte Carlo methods</dd>
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .pdf {
+    border: 1px solid var(--acc);
+    color: var(--acc);
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 0.6rem;
+  }
+  .pdf:hover {
+    background: var(--tint);
+  }
+  .pdf.off {
+    border-color: var(--line-2);
+    color: var(--mut);
+  }
+  .cv h2 {
+    font-size: 1.25rem;
+    margin-top: 2.2rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 0.55rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.95rem;
+  }
+  dt {
+    color: var(--mut);
+    font-size: 0.88rem;
+    padding-top: 0.08rem;
+  }
+  dd {
+    margin: 0;
+  }
+  strong {
+    font-weight: 500;
+  }
+  strong a {
+    color: var(--ink);
+  }
+  @media (max-width: 560px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    dd {
+      margin-bottom: 0.7rem;
+    }
+  }
+</style>

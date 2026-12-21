@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import FeaturedProjects from '../../components/FeaturedProjects.astro';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const currentRest = all.filter((p) => p.data.group === 'current' && !p.data.featured);
+const earlier = all.filter((p) => p.data.group === 'earlier');
+---
+<Base title="Research" description="Research and projects by Ajay Sharma: interpretability, AI agents, retrieval, and earlier physics work.">
+  <div class="read">
+    <h1 class="rise">Research and projects</h1>
+    <p class="muted rise-2">My current work is in machine learning: interpretability, evaluation of AI agents, and retrieval. Before that I trained as a physicist. Click a project to see details.</p>
+  </div>
+
+  <h2>Current</h2>
+  <FeaturedProjects />
+  {currentRest.length > 0 && <div class="list">{currentRest.map((p) => <ProjectRow p={p} />)}</div>}
+
+  <h2>Earlier work</h2>
+  <p class="muted small read">Physics and machine learning projects from IISER Mohali, the Raman Research Institute and independent study.</p>
+  <div class="list">{earlier.map((p) => <ProjectRow p={p} />)}</div>
+
+  <p class="small" style="margin-top:2rem"><a href="/questions/">Questions I want to work on next</a></p>
+</Base>
+
+<style>
+  .list {
+    border-top: 1px solid var(--line);
+    margin-top: 0.6rem;
+    max-width: 860px;
+  }
+</style>

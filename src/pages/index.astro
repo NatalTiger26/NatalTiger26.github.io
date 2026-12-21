@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import Monogram from '../components/Monogram.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import CircuitPulse from '../components/figures/CircuitPulse.astro';
+import Footer from '../components/Footer.astro';
+import { site, nav } from '../data/site';
+import { news } from '../data/news';
+const latest = news.slice(0, 4);
+---
+<Base home>
+  <div class="home">
+    <aside class="side">
+      <div class="side-in">
+        <div class="side-top">
+          <Monogram size={46} />
+          <ThemeToggle />
+        </div>
+        <p class="name">{site.name}</p>
+        <p class="role">{site.role}</p>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <ul class="contact" aria-label="Contact">
+          <li><a href={`mailto:${site.links.emailAcademic}`} title={site.links.emailAcademic}>Email (Plaksha)</a></li>
+          <li><a href={`mailto:${site.links.emailPersonal}`} title={site.links.emailPersonal}>Email (personal)</a></li>
+          <li class="soc">
+            <a href={site.links.github}>GitHub</a>
+            <a href={site.links.linkedin}>LinkedIn</a>
+            {site.links.scholar && <a href={site.links.scholar}>Scholar</a>}
+            {site.links.x && <a href={site.links.x}>X</a>}
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="content" class="main">
+      <section class="hero">
+        <div class="hero-text">
+          <h1 class="rise">{site.credentials}</h1>
+          <p class="lead rise-2">{site.focus} {site.focusMore}</p>
+          <p class="rise-3"><span class="pill">Currently: {site.currently}</span></p>
+        </div>
+        <div class="hero-fig rise-3">
+          <CircuitPulse />
+        </div>
+      </section>
+
+      <section aria-labelledby="sel">
+        <h2 id="sel" class="label">Selected work</h2>
+        <FeaturedProjects />
+        <p class="more"><a href="/research/">All research and projects</a></p>
+      </section>
+
+      <section aria-labelledby="nw">
+        <h2 id="nw" class="label">News</h2>
+        <ul class="rows">
+          {latest.map((n) => (
+            <li><span class="when">{n.date}</span><span>{n.href ? <a href={n.href}>{n.text}</a> : n.text}</span></li>
+          ))}
+        </ul>
+        <p class="more"><a href="/news/">All news</a></p>
+      </section>
+
+      <section class="qs" aria-labelledby="oq">
+        <h2 id="oq" class="label">Questions I want to work on</h2>
+        <p>Can ideas from random matrix theory and statistical physics say something precise about how neural networks learn? These are open questions, not results. <a href="/questions/">Read them</a>.</p>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  .home {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 0;
+  }
+  .side {
+    border-right: 1px solid var(--line);
+  }
+  .side-in {
+    position: sticky;
+    top: 0;
+    padding: 2.4rem 1.6rem 2rem;
+  }
+  .side-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin: 1rem 0 0.3rem;
+  }
+  .role {
+    font-size: 0.86rem;
+    color: var(--mut);
+    line-height: 1.5;
+    margin: 0 0 1.4rem;
+  }
+  .side nav ul,
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .side nav li {
+    margin: 0;
+  }
+  .side nav a {
+    display: block;
+    padding: 0.28rem 0;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .side nav a:hover {
+    color: var(--acc);
+  }
+  .contact {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .contact li {
+    margin: 0.2rem 0;
+    overflow-wrap: anywhere;
+  }
+  .contact a {
+    color: var(--mut);
+  }
+  .soc {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.5rem !important;
+  }
+  .main {
+    padding: 2.6rem 2.6rem 3rem;
+    min-width: 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2.6rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.7rem, 1.3rem + 1.3vw, 2.25rem);
+    line-height: 1.22;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-2);
+    max-width: 620px;
+  }
+  section + section {
+    margin-top: 2.6rem;
+  }
+  .label {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--mut);
+    margin: 0 0 0.8rem;
+  }
+  .more {
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+  }
+  .qs p {
+    max-width: 640px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 900px) {
+    .home {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-in {
+      position: static;
+      padding: 1.4rem 1.5rem 1.2rem;
+    }
+    .side nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+    }
+    .contact {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+    }
+    .main {
+      padding: 2rem 1.5rem 2.5rem;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .hero-fig {
+      max-width: 190px;
+    }
+  }
+</style>

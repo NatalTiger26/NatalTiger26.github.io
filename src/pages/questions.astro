@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import SpectrumResample from '../components/figures/SpectrumResample.astro';
+---
+<Base title="Open questions" description="Questions Ajay Sharma wants to work on: random matrix theory and statistical physics as tools to understand how neural networks learn.">
+  <div class="q">
+    <div class="read">
+      <h1 class="rise">Questions I want to work on</h1>
+      <p class="rise-2">I trained as a physicist. My thesis used random matrix theory to study chaos in quantum spin chains. I now work in machine learning, and I keep asking whether the same tools can say something precise about how neural networks learn.</p>
+      <p class="rise-2"><strong>These are questions, not results.</strong> I have not answered any of them. Some may turn out to be the wrong questions.</p>
+    </div>
+    <div class="fig rise-3"><SpectrumResample /></div>
+  </div>
+
+  <ol class="qs read">
+    <li>
+      <h2>Spectra of trained networks</h2>
+      <p>Do the spectral statistics of weight matrices, Hessians, activations or feature covariances reveal something about learning? A random matrix gives a null model. What departs from it is a candidate for learned structure.</p>
+    </li>
+    <li>
+      <h2>Time scales of training</h2>
+      <p>In quantum chaos, the Thouless and Heisenberg times mark when a system starts to look random and when its discreteness shows. Can analogous time scales be defined for neural network training?</p>
+    </li>
+    <li>
+      <h2>Double descent and spectral transitions</h2>
+      <p>Is there a link between interpolation thresholds, double descent, spectral transitions and the universality seen in random matrix theory?</p>
+    </li>
+    <li>
+      <h2>When universality appears</h2>
+      <p>If random-matrix-like behaviour shows up in a network, can the point where it appears be tied quantitatively to properties of the data and the model?</p>
+    </li>
+  </ol>
+
+  <p class="read muted small">If you work on any of these, I would be glad to hear from you. My email is on the <a href="/about/">About</a> page.</p>
+</Base>
+
+<style>
+  .q {
+    display: grid;
+    grid-template-columns: minmax(0, 700px) 260px;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .qs {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    counter-reset: q;
+  }
+  .qs li {
+    counter-increment: q;
+    border-top: 1px solid var(--line);
+    padding: 0.6rem 0 0.4rem;
+    margin: 0;
+  }
+  .qs h2 {
+    font-size: 1.2rem;
+    margin: 0.6rem 0 0.4rem;
+  }
+  .qs h2::before {
+    content: counter(q) '. ';
+    color: var(--acc);
+  }
+  .qs p {
+    color: var(--ink-2);
+  }
+  strong {
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .q {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .fig {
+      max-width: 280px;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+// A small left-to-right process diagram that wraps on narrow screens.
+// steps: [{ title, text }]
+interface Props {
+  steps: { title: string; text: string }[];
+  label: string;
+}
+const { steps, label } = Astro.props;
+---
+<ol class="steps" aria-label={label}>
+  {steps.map((s, i) => (
+    <li>
+      <span class="n">{i + 1}</span>
+      <strong>{s.title}</strong>
+      <span class="t">{s.text}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.7rem;
+    counter-reset: s;
+  }
+  .steps li {
+    position: relative;
+    margin: 0;
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: border-color 0.2s;
+  }
+  .steps li:hover {
+    border-color: var(--acc);
+  }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -0.55rem;
+    top: 50%;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-top: 1.5px solid var(--acc);
+    border-right: 1.5px solid var(--acc);
+    transform: translateY(-50%) rotate(45deg);
+    opacity: 0.7;
+  }
+  .n {
+    font-size: 0.75rem;
+    color: var(--acc);
+    background: var(--tint);
+    border-radius: 6px;
+    width: 1.4rem;
+    height: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.2rem;
+  }
+  strong {
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .t {
+    font-size: 0.86rem;
+    color: var(--mut);
+    line-height: 1.5;
+  }
+  @media (max-width: 520px) {
+    .steps li:not(:last-child)::after {
+      display: none;
+    }
+  }
+</style>

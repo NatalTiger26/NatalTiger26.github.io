@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:0.4rem 1.2rem;justify-content:space-between">
+    <span>{site.name}, {year}</span>
+    <span class="fl">
+      <a href={`mailto:${site.links.emailAcademic}`}>Email</a>
+      <a href={site.links.github}>GitHub</a>
+      <a href={site.links.linkedin}>LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .fl {
+    display: inline-flex;
+    gap: 1rem;
+  }
+</style>

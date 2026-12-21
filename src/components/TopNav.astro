@@ -1,0 +1,92 @@
+---
+import Monogram from './Monogram.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <Monogram size={28} />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .top {
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.2) blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-height: 60px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    flex: none;
+  }
+  nav {
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav ul {
+    display: flex;
+    gap: 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
+  nav a {
+    color: var(--mut);
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 0.3rem 0;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    color: var(--acc);
+    border-bottom-color: var(--acc);
+  }
+  @media (max-width: 860px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      padding-top: 0.6rem;
+      padding-bottom: 0.4rem;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+    }
+    .bar > :global(.theme-toggle) {
+      margin-left: auto;
+    }
+  }
+</style>

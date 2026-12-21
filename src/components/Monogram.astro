@@ -1,0 +1,21 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 44 } = Astro.props;
+---
+<span class="mono" style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px`} aria-hidden="true">AS</span>
+
+<style>
+  .mono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--acc);
+    color: var(--acc);
+    border-radius: 28%;
+    font-family: var(--serif);
+    letter-spacing: 0.02em;
+    flex: none;
+  }
+</style>

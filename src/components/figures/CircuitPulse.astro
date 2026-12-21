@@ -1,0 +1,32 @@
+---
+// A small network with one highlighted path. A signal travels the path every
+// few seconds. Visitors who ask for reduced motion see it still.
+---
+<svg class="circuit" viewBox="0 0 220 130" role="img" aria-label="A small neural network with one highlighted path through it">
+  <g stroke="currentColor" stroke-width="0.8" opacity="0.18">
+    <path d="M24 24 L110 16 M24 24 L110 50 M24 24 L110 84 M24 24 L110 116 M24 65 L110 16 M24 65 L110 84 M24 65 L110 116 M24 106 L110 16 M24 106 L110 50 M24 106 L110 84 M24 106 L110 116 M110 16 L196 40 M110 50 L196 40 M110 84 L196 40 M110 116 L196 40 M110 16 L196 92 M110 84 L196 92 M110 116 L196 92" />
+  </g>
+  <path id="circuit-path" d="M24 65 L110 50 L196 92" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+  <g fill="var(--bg)" stroke="currentColor" stroke-width="1.3">
+    <circle cx="24" cy="24" r="5" /><circle cx="24" cy="106" r="5" />
+    <circle cx="110" cy="16" r="5" /><circle cx="110" cy="84" r="5" /><circle cx="110" cy="116" r="5" />
+    <circle cx="196" cy="40" r="5" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="24" cy="65" r="5.5" /><circle cx="110" cy="50" r="5.5" /><circle cx="196" cy="92" r="5.5" />
+  </g>
+  <circle class="motion" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.6">
+    <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.55;1" calcMode="linear">
+      <mpath href="#circuit-path" />
+    </animateMotion>
+  </circle>
+</svg>
+
+<style>
+  .circuit {
+    color: var(--acc);
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

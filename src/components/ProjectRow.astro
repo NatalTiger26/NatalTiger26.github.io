@@ -1,0 +1,99 @@
+---
+// A plain project row that expands in place.
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  p: CollectionEntry<'projects'>;
+}
+const { p } = Astro.props;
+const d = p.data;
+---
+<details class="row">
+  <summary>
+    <span class="t">{d.short}</span>
+    <span class="s">{d.status} · {d.period}</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="body">
+    {d.context && <p class="ctx">{d.context}</p>}
+    <p>{d.summary}</p>
+    {d.highlights.length > 0 && <ul>{d.highlights.map((h) => <li>{h}</li>)}</ul>}
+    {(d.page || d.repo || d.note) && (
+      <p class="links">
+        {d.page && <a href={`/research/${p.id}/`}>Full write-up</a>}
+        {d.note && <a href={d.note}>Read the note</a>}
+        {d.repo && <a href={d.repo}>Code</a>}
+      </p>
+    )}
+  </div>
+</details>
+
+<style>
+  .row {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0.1rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover .t {
+    color: var(--acc);
+  }
+  .t {
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .s {
+    font-size: 0.86rem;
+    color: var(--mut);
+    text-align: right;
+  }
+  .chev {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--mut);
+    border-bottom: 1.5px solid var(--mut);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+    align-self: center;
+    justify-self: center;
+  }
+  .row[open] .chev {
+    transform: rotate(225deg);
+  }
+  .body {
+    padding: 0 0.1rem 0.6rem;
+    font-size: 0.95rem;
+    animation: rise 0.25s ease both;
+  }
+  .ctx {
+    font-size: 0.86rem;
+    color: var(--mut);
+    margin-bottom: 0.5rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.1rem;
+  }
+  @media (max-width: 600px) {
+    summary {
+      grid-template-columns: minmax(0, 1fr) 18px;
+    }
+    .s {
+      grid-column: 1;
+      grid-row: 2;
+      text-align: left;
+    }
+    .chev {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .b { fill: #f8f9fa; stroke: #2f5f8c; }
+    .t { fill: #2f5f8c; }
+    @media (prefers-color-scheme: dark) {
+      .b { fill: #13171c; stroke: #93b6d8; }
+      .t { fill: #93b6d8; }
+    }
+  </style>
+  <rect class="b" x="3" y="3" width="58" height="58" rx="16" stroke-width="3.5"/>
+  <text class="t" x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27">AS</text>
+</svg>

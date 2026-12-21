@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="About" description="About Ajay Sharma: background, current work and contact.">
+  <div class="about">
+    <div class="photo rise">
+      {site.photo ? <img src={site.photo} alt="Ajay Sharma" width="220" height="220" /> : <span class="ph" aria-hidden="true">AS</span>}
+    </div>
+    <div class="read">
+      <h1 class="rise">About</h1>
+      <p class="rise-2">I am Ajay Sharma. I am in the MS in Artificial Intelligence programme at Plaksha University.</p>
+      <p>Before this I did a five-year BS-MS at IISER Mohali, with a major in physics and a minor in data science. My master's thesis, at the Raman Research Institute in Bangalore, used exact diagonalization and random matrix theory to study quantum chaos in spin-1 Heisenberg chains.</p>
+      <p>From mid-2024 I spent two years on independent study and research projects. I read interpretability work and did machine learning projects with a professor at IISER Mohali, including the NeurIPS Ariel challenge and detecting LLM-generated text.</p>
+      <p>I now work on interpretability and the physics of neural networks. I want to understand what trained networks compute and how training finds it. Physics is the lens I bring to that, not the domain I want to work in.</p>
+      <p>I am looking for research roles in industry where I can work on these questions.</p>
+
+      <h2>Contact</h2>
+      <ul class="c">
+        <li>Email: <a href={`mailto:${site.links.emailAcademic}`}>{site.links.emailAcademic}</a> or <a href={`mailto:${site.links.emailPersonal}`}>{site.links.emailPersonal}</a></li>
+        <li>GitHub: <a href={site.links.github}>NatalTiger26</a></li>
+        <li>LinkedIn: <a href={site.links.linkedin}>Ajay Sharma</a></li>
+        {site.links.scholar && <li>Google Scholar: <a href={site.links.scholar}>profile</a></li>}
+        {site.links.x && <li>X: <a href={site.links.x}>profile</a></li>}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 700px);
+    gap: 3rem;
+    align-items: start;
+  }
+  .photo img,
+  .ph {
+    width: 220px;
+    height: 220px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+  }
+  .ph {
+    background: var(--tint);
+    color: var(--acc);
+    font-family: var(--serif);
+    font-size: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c {
+    list-style: none;
+    padding: 0;
+  }
+  @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+    .photo img,
+    .ph {
+      width: 140px;
+      height: 140px;
+    }
+    .ph {
+      font-size: 2.2rem;
+    }
+  }
+</style>

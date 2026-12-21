@@ -1,0 +1,69 @@
+---
+// Eigenvalue histogram shaped like the Marchenko-Pastur law (aspect ratio 0.25),
+// with one outlier. The bars slowly resample, like a fresh random draw.
+// Illustrative only: this is not data from a trained model.
+const q = 0.25;
+const a = (1 - Math.sqrt(q)) ** 2;
+const b = (1 + Math.sqrt(q)) ** 2;
+const nb = 17;
+const heights: number[] = [];
+for (let i = 0; i < nb; i++) {
+  const x = a + ((i + 0.5) * (b - a)) / nb;
+  heights.push(Math.sqrt((b - x) * (x - a)) / (2 * Math.PI * q * x));
+}
+const hmax = Math.max(...heights);
+const W = 240, H = 110, base = 96, x0 = 10, bw = 11, gap = 2;
+const bars = heights.map((h, i) => ({ x: x0 + i * (bw + gap), h: (h / hmax) * 78 }));
+---
+<figure class="spec">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Illustrative eigenvalue histogram: a bulk shaped like the Marchenko-Pastur law and one outlier to the right">
+    <g class="bars" fill="currentColor" opacity="0.78">
+      {bars.map((bar) => (
+        <rect x={bar.x} y={base - bar.h} width={bw} height={bar.h} rx="1.5" data-h={bar.h.toFixed(2)} />
+      ))}
+    </g>
+    <rect x="222" y={base - 12} width="9" height="12" rx="1.5" fill="currentColor" />
+    <line x1="4" y1={base} x2="236" y2={base} stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+    <text x="226.5" y={base - 17} text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">outlier</text>
+  </svg>
+  <figcaption>Illustration: a random bulk and one outlier eigenvalue. Not data from a trained model.</figcaption>
+</figure>
+
+<style>
+  .spec {
+    margin: 0;
+    color: var(--acc);
+  }
+  .spec svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .spec rect {
+    transition: y 1.8s ease, height 1.8s ease;
+  }
+  figcaption {
+    font-size: 0.8rem;
+    color: var(--mut);
+    margin-top: 0.4rem;
+  }
+</style>
+
+<script>
+  const reduce =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll<SVGGElement>('.spec .bars').forEach((g) => {
+      const base = 96;
+      const rects = Array.from(g.querySelectorAll('rect'));
+      setInterval(() => {
+        rects.forEach((r) => {
+          const h0 = parseFloat(r.dataset.h || '0');
+          const h = Math.max(1.5, h0 * (0.88 + Math.random() * 0.24));
+          r.setAttribute('y', String(base - h));
+          r.setAttribute('height', String(h));
+        });
+      }, 2800);
+    });
+  }
+</script>

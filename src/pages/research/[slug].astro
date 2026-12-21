@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => p.data.page);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+<Base title={d.short} description={d.summary}>
+  <article class="read prose">
+    <p class="small"><a href="/research/">Research</a></p>
+    <h1 class="rise">{d.title}</h1>
+    <p class="meta rise-2">
+      <span class="pill">{d.status}</span>
+      <span class="muted small">{d.period}{d.context ? ` · ${d.context}` : ''}</span>
+    </p>
+    <p class="lede">{d.summary}</p>
+    <Content />
+    {(d.repo || d.note) && (
+      <p class="links">
+        {d.note && <a href={d.note}>Read the note</a>}
+        {d.repo && <a href={d.repo}>Code on GitHub</a>}
+      </p>
+    )}
+  </article>
+</Base>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: var(--ink-2);
+    margin-top: 1.2rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

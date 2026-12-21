@@ -1,0 +1,131 @@
+---
+// Figure cards for featured projects. Clicking a card opens its details in a
+// panel under the row, with a link to the full write-up.
+import { getCollection } from 'astro:content';
+import Thumb from './figures/Thumb.astro';
+
+const items = (await getCollection('projects', (p) => p.data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<div class="fp" data-fp>
+  <div class="cards">
+    {items.map((p) => (
+      <button class="card" type="button" aria-expanded="false" aria-controls={`panel-${p.id}`} data-id={p.id}>
+        <Thumb kind={p.data.figure} />
+        <span class="meta">
+          <span class="ct">{p.data.short}</span>
+          <span class="cs">{p.data.status}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  {items.map((p) => (
+    <section class="panel" id={`panel-${p.id}`} hidden aria-label={p.data.title}>
+      <h3>{p.data.title}</h3>
+      {p.data.context && <p class="ctx">{p.data.context} · {p.data.period}</p>}
+      <p>{p.data.summary}</p>
+      {p.data.highlights.length > 0 && (
+        <ul>{p.data.highlights.map((h) => <li>{h}</li>)}</ul>
+      )}
+      <p class="links">
+        {p.data.page && <a href={`/research/${p.id}/`}>Full write-up</a>}
+        {p.data.note && <a href={p.data.note}>Read the note</a>}
+        {p.data.repo && <a href={p.data.repo}>Code</a>}
+        {!p.data.page && !p.data.repo && <span class="muted">Details will follow.</span>}
+      </p>
+    </section>
+  ))}
+</div>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.8rem;
+  }
+  .card {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--line-2);
+    transform: translateY(-1px);
+  }
+  .card[aria-expanded='true'] {
+    border-color: var(--acc);
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .meta {
+    padding: 0.7rem 0.85rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .ct {
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .cs {
+    font-size: 0.82rem;
+    color: var(--mut);
+  }
+  .panel {
+    margin-top: 0.8rem;
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem 0.4rem;
+    animation: rise 0.3s ease both;
+  }
+  .panel h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+  }
+  .ctx {
+    font-size: 0.85rem;
+    color: var(--mut);
+    margin-bottom: 0.7rem;
+  }
+  .panel p,
+  .panel li {
+    font-size: 0.95rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fp]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLButtonElement>('.card'));
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const open = card.getAttribute('aria-expanded') === 'true';
+        cards.forEach((c) => {
+          c.setAttribute('aria-expanded', 'false');
+          const p = root.querySelector<HTMLElement>('#' + c.getAttribute('aria-controls'));
+          if (p) p.hidden = true;
+        });
+        if (!open) {
+          card.setAttribute('aria-expanded', 'true');
+          const panel = root.querySelector<HTMLElement>('#' + card.getAttribute('aria-controls'));
+          if (panel) panel.hidden = false;
+        }
+      });
+    });
+  });
+</script>

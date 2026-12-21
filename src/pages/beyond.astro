@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+const items = [
+  { t: 'Yo-yo', d: 'I play unresponsive yo-yo and have since high school. I am somewhere between intermediate and advanced, with tricks like the Barrel Roll, Skin the Gerbil and Boingy-Boing. The goal is to freestyle without thinking about the tricks.' },
+  { t: 'Martial arts', d: 'I reached a green-1 belt in Taekwondo at school, and I am still interested in martial arts.' },
+  { t: 'Basketball', d: 'I played batch matches at IISER Mohali and still play now and then.' },
+  { t: 'Chess, anime and movies', d: '' },
+  { t: 'Swimming', d: 'I want to relearn it.' },
+  { t: 'Turing Club', d: 'At IISER Mohali I was a member of the coding club and helped build a fully digital treasure hunt.' },
+];
+---
+<Base title="Beyond the lab" description="What Ajay Sharma does outside work: yo-yo, martial arts, basketball, chess.">
+  <div class="read">
+    <h1 class="rise">Beyond the lab</h1>
+    <p class="muted rise-2">Outside work. I also like finding unexpected links between fields, which is part of how I ended up moving from physics to machine learning.</p>
+    <dl>
+      {items.map((i) => (<><dt>{i.t}</dt><dd class={i.d ? '' : 'empty'}>{i.d}</dd></>))}
+    </dl>
+  </div>
+</Base>
+
+<style>
+  dl {
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-top: 1.1rem;
+  }
+  dd {
+    margin: 0.2rem 0 1.1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  dd.empty {
+    margin-top: 0;
+    padding-bottom: 0.6rem;
+  }
+</style>
