@@ -11,7 +11,7 @@ const { p } = Astro.props;
 const { Content } = await render(p);
 const d = p.data;
 ---
-<Base title={d.short} description={d.summary}>
+<Base title={d.short} description={d.summary} image={d.image}>
   <article class="read prose">
     <p class="small"><a href="/research/">Research</a></p>
     <h1 class="rise">{d.title}</h1>

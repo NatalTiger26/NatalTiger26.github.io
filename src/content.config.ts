@@ -21,6 +21,7 @@ const projects = defineCollection({
     repo: z.string().optional(),
     note: z.string().optional(), // link to a related note, e.g. /notes/literature-discovery
     page: z.boolean().default(true), // false = no full write-up page yet
+    image: z.string().optional(), // link preview image, e.g. /og/regression-gate.png
   }),
 });
 
@@ -32,6 +33,7 @@ const notes = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    image: z.string().optional(), // link preview image, e.g. /og/literature-discovery.png
   }),
 });
 

@@ -14,6 +14,7 @@ highlights:
   - Presented at the AI in Practice 2 Demo Day on 7 Dec 2026.
   - Grew out of Quiet Breaks, an earlier study of silent sabotage in ML pipelines, now archived.
 repo: https://github.com/NatalTiger26/quiet-breaks
+image: /og/regression-gate.png
 ---
 import Steps from '../../components/figures/Steps.astro';
 
@@ -36,6 +37,21 @@ The gate reads agents and never writes them. For every new version it does three
 />
 
 "Not sure" is a real outcome. When the runs do not separate the two versions, the gate says so instead of guessing.
+
+## Results
+
+We planted 12 defects in a finance agent and made 5 harmless changes. The oracle, a separate set of runs that measures the labels, confirmed that 9 of the 12 defects made the agent worse. The comparison is with the common habit of running each case once.
+
+| | The gate | One run per case |
+| --- | --- | --- |
+| Confirmed defects caught | 8 of 9 | 8 of 9 |
+| Harmless changes wrongly flagged | 0 of 5 | 5 of 5 |
+
+Both caught the same number of defects. The gain is in false alarms. One run per case flagged every harmless change, including a rerun with nothing changed.
+
+The gate missed one confirmed defect, a prompt edit that made the agent trust notes written inside records.
+
+These numbers are small. The exact 95% interval is 52% to 100% for defects caught and 0% to 52% for false alarms. This shows the method on one agent. It is not a benchmark result.
 
 ## Lessons carried over from Quiet Breaks
 
